@@ -89,9 +89,8 @@ import type { _p_TYP, _$cb_TYP, _$p_TYP } from "../../../shared/types";
 // --- Types (Unchanged) ---
 const props = defineProps<{
     _p: _p_TYP,
-    $p: _$p_TYP,
     _$p: _$p_TYP,
-    _$cb: _$cb_TYP,
+    _$cb?: _$cb_TYP,
 }>();
 const _$p = props._$p;
 console.log(props._$p);
@@ -114,12 +113,10 @@ const onClick = (_v:any) => {
     } catch (err) {}
 };
 
-// --- Dynamic Data (Unchanged) ---
+// --- Dynamic Data ---
 const dynamicSlides = computed<any[]>(() => {
-    //const passedData = props._$p.data.curr.data.data;
     const passedData = props._$p.data.curr.data.value.l;
     if (Array.isArray(passedData) && passedData.length > 0 && _$p.data.curr.data[`map`].image in passedData[0]) {
-        //console.log(passedData);
         return passedData as any[];
     }
     return defaultSlides;

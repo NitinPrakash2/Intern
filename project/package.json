@@ -23,10 +23,17 @@
     "@jsonforms/core": "^3.7.0",
     "@jsonforms/vue": "^3.7.0",
     "@jsonforms/vue-vanilla": "^3.7.0",
+    "@jsonforms/vue-vuetify": "^3.7.0",
+    "@mdi/font": "^7.4.47",
+    "@primeuix/themes": "^2.0.3",
+    "@primevue/themes": "^4.5.4",
     "@tailwindcss/vite": "^4.1.17",
     "bind-str": "^1.0.0",
+    "primeicons": "^7.0.0",
+    "primevue": "^4.5.5",
     "tailwindcss": "^4.1.17",
-    "vue": "^3.5.25"
+    "vue": "^3.5.25",
+    "vuetify": "^3.12.6"
   },
   "main": "./dist/index.umd.cjs",
   "module": "./dist/index.es.js",

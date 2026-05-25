@@ -15,7 +15,8 @@ const index = async (_p:_p_TYP) => {
                 _pp:_pp,
             };
             const app = createApp(Comp, props);
-            //console.log(app);
+            const pv = _pp?.data?.curr?.custom?.lib?.primevue;
+            if (pv) Array.isArray(pv) ? app.use(pv[0], pv[1]) : app.use(pv);
             
 
 

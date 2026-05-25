@@ -2,7 +2,6 @@
   <div :id="rootId">
     <Carousel v-if="_ready"
       :_p="_p" 
-      :$p="$p" 
       :_$p="_$p" 
       :_$cb="carouselCallbacks" 
     />
@@ -18,9 +17,8 @@ import { createTemplate } from 'bind-str';
 
 const props = defineProps<{
     _p: _p_TYP,
-    $p: _$p_TYP,
     _$p: _$p_TYP,
-    _$cb: _$cb_TYP,
+    _$cb?: _$cb_TYP,
 }>();
 const _$p = props._$p;
 

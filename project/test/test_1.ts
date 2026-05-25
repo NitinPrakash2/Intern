@@ -1,12 +1,20 @@
 console.log(`test_1`);
 import { ce_renderer, ce_hydrator } from "content-engine-lib";
-import { JsonForms, } from '@jsonforms/vue';
-import {   defaultStyles,
-  mergeStyles,
-  vanillaRenderers, } from '@jsonforms/vue-vanilla';
+import PrimeVue from 'primevue/config';
+import Aura from '@primeuix/themes/aura';
+
+const primeVueConfig = [PrimeVue, {
+  theme: {
+    preset: Aura,
+    options: {
+      darkModeSelector: 'none',
+      cssLayer: false,
+    }
+  }
+}];
+
 const _ENV = `dev`; //import.meta.env.VITE_ENV;
 
-//set..
 (async () => {
   //set vars..
   let _html = ``;
@@ -26,10 +34,7 @@ let _form_css_client = ``;
           "foo":"bar",
           //set..
           "lib": {
-            JsonForms:JsonForms,
-            vanillaRenderers:vanillaRenderers,
-            defaultStyles:defaultStyles,
-            mergeStyles:mergeStyles,
+            primevue: primeVueConfig,
           }
         },
         "data": {
