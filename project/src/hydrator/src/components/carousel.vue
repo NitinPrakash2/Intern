@@ -107,16 +107,16 @@ const rootId = props._p.f.name('vue-root');
 const onClick = (_v:any) => {
     console.log(_v);
     try {
-    const _t = _v[_$p.data.curr.data[`map`].onClick];
-    if (!_t) { throw new Error("invalid link"); }
-    location.href = _t;
+        const _t = _v[_$p.data.curr.data[`map`].onClick];
+        if (!_t) { throw new Error("invalid link"); }
+        window.open(_t, `_blank`);
     } catch (err) {}
 };
 
-// --- Dynamic Data ---
+// --- Dynamic Data --- reads from reactive _$p so mutations trigger re-render
 const dynamicSlides = computed<any[]>(() => {
-    const passedData = props._$p.data.curr.data.value.l;
-    if (Array.isArray(passedData) && passedData.length > 0 && _$p.data.curr.data[`map`].image in passedData[0]) {
+    const passedData = _$p.data.curr.data.value.l;
+    if (Array.isArray(passedData) && passedData.length > 0) {
         return passedData as any[];
     }
     return defaultSlides;

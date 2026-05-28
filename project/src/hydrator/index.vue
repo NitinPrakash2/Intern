@@ -20,7 +20,8 @@ const props = defineProps<{
     _$p: _$p_TYP,
     _$cb?: _$cb_TYP,
 }>();
-const _$p = props._$p;
+// Wrap the live data value in reactive() so Vue tracks mutations to .l array
+const _$p = reactive(props._$p) as _$p_TYP;
 
 //console.log(_$p);
 

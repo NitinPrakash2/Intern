@@ -124,5 +124,12 @@ export default defineConfig({
             //'**/test/**'
           ],
         },
+        proxy: {
+            '/client/api': {
+                target: 'https://fastapi.dryutil.1mn.io',
+                changeOrigin: true,
+                secure: true,
+            },
+        },
     },
 });

@@ -112,6 +112,7 @@ let _form_css_client = ``;
 
     ]
   };
+  window._data = _data;
 
   console.log(_data.l[0]);
   

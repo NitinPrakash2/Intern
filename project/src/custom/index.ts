@@ -1,11 +1,11 @@
 import { createApp } from "vue";
-import type { _p_TYP, _pp_TYP } from "../shared/types";
+import type { _p_TYP, _$p_TYP } from "../shared/types";
 //set..
 import Comp from "./index.vue";
 
 const index = async (_p:_p_TYP) => {
     return {
-        set: async (_pp:_pp_TYP,) => {
+        set: async (_pp:_$p_TYP,) => {
             console.log(`--custom [${_pp[`data`][`curr`].type}]`);
 
 
@@ -52,11 +52,13 @@ const index = async (_p:_p_TYP) => {
             };
 
  
-            //const mE = document.getElementById(_p.f.name(`root`));
-            const mountEl = document.getElementById(_p.f.name("c-u-s-t-o-m_"));
-             
+            // Mount into the element created by test_1.ts: id="c-u-s-t-o-m_${id}"
+            const _id = _pp?.data?.curr?.id ?? ``;
+            const mountEl =
+                document.getElementById(`c-u-s-t-o-m_${_id}`) ||
+                document.getElementById(_p.f.name("c-u-s-t-o-m_"));
 
-            app.mount(mountEl!);
+            if (mountEl) app.mount(mountEl);
             /*mE!.onclick = () => { console.log(`--root`);};
             (async(mE) => {
             //set..
